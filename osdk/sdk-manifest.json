@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-682-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6820",
+  "ontologySha256": "e1a140cd8a5b996aaad3358419277691feb752a8ed683a5fbb400cdf838259cb",
+  "ontologyMetadataSha256": "be0324c0f1b86248185b3104241995d9ea44e10b0e84916d065dcda4f890fc04",
+  "sdkTreeSha256": "6bbbd82fbc1e13bac0ff187b489b9df15c2ab4664d6b32a800cf08ccadce40da",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d8026ac26f5f03f690f7b33f0e0333538a02c9d2094d9c5d658971492b16f138"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "28e6175d4ff1e634ef2c50c822d13ea800f1ebe00d8f08757e8922b9c9b57daf"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7844a2b1283801ca6b6c8e3db39769172bbe11266cc0c58de265d38d55cbb277"
+    },
+    {
+      "path": "sdk/ontology/actions/executeVendorContract.ts",
+      "sha256": "e44250c4502b51d3005200107994871c559f45f92f15486f07bb2e62a998878f"
+    },
+    {
+      "path": "sdk/ontology/actions/logMaintenanceEvent.ts",
+      "sha256": "3ee5dc06ac84b7ec17795ab47462f6b939d34b0e8e671db1b6bb54aa2d6f3479"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernanceDecision.ts",
+      "sha256": "16525091854453ee5da11e5d489130388363b9c891b8306264f4b8f913cf8f12"
+    },
+    {
+      "path": "sdk/ontology/actions/registerManagedProperty.ts",
+      "sha256": "7bd5b404b584b6e317397577faa6372cd6f42141c3a7f650d0f703bd19a2190e"
+    },
+    {
+      "path": "sdk/ontology/actions/settleManagementFee.ts",
+      "sha256": "93605f646d27f4b1827f8caf863fb5b1cb860ec16e3c5e7d99243ea014023dda"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c8a01063f0a751c36953a513e0d9a8b23307708da3eee9b8c353a35338da13b9"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "591bd6219511c6f03edff441a8d2da77b624f29f84e06505bff4788540dc6709"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceRecord.ts",
+      "sha256": "384568a8fcf9c6c33cdd58a7301cce6cecc0cfa8bf26f57f51a5109dcd104c95"
+    },
+    {
+      "path": "sdk/ontology/objects/MaintenanceEvent.ts",
+      "sha256": "ac088733cf06d2e8c0043d44b66c275ed8eb4251659af1630a9d2846cff873fc"
+    },
+    {
+      "path": "sdk/ontology/objects/ManagedProperty.ts",
+      "sha256": "b3ecbbfd855b7e91e12cff1c763dd7ab50dfde62380320c6a9d4d7adfdf335ff"
+    },
+    {
+      "path": "sdk/ontology/objects/ManagementFee.ts",
+      "sha256": "cda685fad0d8ae7f8d33b01654cf58baadb1e3b4cda6955bd0975e79e065fa2b"
+    },
+    {
+      "path": "sdk/ontology/objects/PropertyOwner.ts",
+      "sha256": "7984bce7b1667fe6056f51ce471f7f140192fc96ae87217c90698e47b1b432e9"
+    },
+    {
+      "path": "sdk/ontology/objects/VendorContract.ts",
+      "sha256": "58baf2dab1963d75df27c80a9f9d3134fe6671d13b850d08409283abaec1270b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

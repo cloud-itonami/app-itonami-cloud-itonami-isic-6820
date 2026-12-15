@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6820
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.propertyfeeservices.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6820")
+  (:iri-base "https://itonami.cloud/ns/property-fee-services#")
+
+  (class :property-fee-services/ManagedProperty
+    (:extends [:kotoba/Resource])
+    (:implements [:property-fee-services/DomainGovernedArtifact])
+    (:primary-key :property-fee-services/entityId)
+    (:required [:property-fee-services/entityId :property-fee-services/propertyAddress :property-fee-services/floorAreaSquareMeters :property-fee-services/propertyType :property-fee-services/registrationDate :property-fee-services/isOccupied])
+    (:invariant "A ManagedProperty must be linked to exactly one PropertyOwner with isVerified=true before any fee or contract action is permitted.")
+    (:meaning "Governs the legal authority under which the fee-services actor manages a property on behalf of the owner."))
+
+  (class :property-fee-services/ManagementFee
+    (:extends [:kotoba/Resource])
+    (:implements [:property-fee-services/DomainGovernedArtifact])
+    (:primary-key :property-fee-services/entityId)
+    (:required [:property-fee-services/entityId :property-fee-services/feeAmount :property-fee-services/currencyCode :property-fee-services/billingPeriodStart :property-fee-services/billingPeriodEnd :property-fee-services/isPaid])
+    (:invariant "A ManagementFee with isPaid=false must have billingPeriodEnd within 90 days of the current timestamp or be escalated to GovernanceRecord.")
+    (:meaning "Encapsulates the periodic billing obligation and settlement lifecycle for management fees."))
+
+  (class :property-fee-services/VendorContract
+    (:extends [:kotoba/Resource])
+    (:implements [:property-fee-services/DomainGovernedArtifact])
+    (:primary-key :property-fee-services/entityId)
+    (:required [:property-fee-services/entityId :property-fee-services/vendorName :property-fee-services/contractScope :property-fee-services/contractValue :property-fee-services/effectiveDate :property-fee-services/isActive])
+    (:invariant "A VendorContract cannot be activated unless the linked ManagedProperty has at least one active ManagementFee with isPaid=true.")
+    (:meaning "Ensures vendor contracts are only executed when the associated property and owner are in good standing."))
+
+  (class :property-fee-services/PropertyOwner
+    (:extends [:kotoba/Resource])
+    (:implements [:property-fee-services/DomainGovernedArtifact])
+    (:primary-key :property-fee-services/entityId)
+    (:required [:property-fee-services/entityId :property-fee-services/ownerName :property-fee-services/registrationNumber :property-fee-services/contactEmail :property-fee-services/delegationDate :property-fee-services/isVerified])
+    (:invariant "A MaintenanceEvent with severityLevel >= 4 must generate a GovernanceRecord with decisionType='escalation' within 24 hours.")
+    (:meaning "Classifies maintenance events by severity to trigger appropriate governance and vendor response."))
+
+  (class :property-fee-services/MaintenanceEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:property-fee-services/DomainGovernedArtifact])
+    (:primary-key :property-fee-services/entityId)
+    (:required [:property-fee-services/entityId :property-fee-services/eventDescription :property-fee-services/costAmount :property-fee-services/eventDate :property-fee-services/isCompleted :property-fee-services/severityLevel])
+    (:invariant "A GovernanceRecord with isFinalized=true must never have its decisionTimestamp, actorId, or rationale modified.")
+    (:meaning "Guarantees that governance decisions are recorded once and cannot be altered or deleted."))
+
+  (class :property-fee-services/GovernanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:property-fee-services/DomainGovernedArtifact])
+    (:primary-key :property-fee-services/entityId)
+    (:required [:property-fee-services/entityId :property-fee-services/decisionType :property-fee-services/decisionTimestamp :property-fee-services/actorId :property-fee-services/rationale :property-fee-services/isFinalized])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit-ledger entry recording a governance decision or state transition within the fee-services actor."))
+
+  (relation :property-fee-services/ownedByOwner
+    (:from :property-fee-services/ManagedProperty)
+    (:to :property-fee-services/PropertyOwner)
+    (:foreign-key :property-fee-services/entityId))
+
+  (relation :property-fee-services/feeForProperty
+    (:from :property-fee-services/ManagementFee)
+    (:to :property-fee-services/ManagedProperty)
+    (:foreign-key :property-fee-services/entityId))
+
+  (relation :property-fee-services/contractForProperty
+    (:from :property-fee-services/VendorContract)
+    (:to :property-fee-services/ManagedProperty)
+    (:foreign-key :property-fee-services/entityId))
+
+  (relation :property-fee-services/eventUnderContract
+    (:from :property-fee-services/MaintenanceEvent)
+    (:to :property-fee-services/VendorContract)
+    (:foreign-key :property-fee-services/entityId))
+
+  (relation :property-fee-services/governanceForFee
+    (:from :property-fee-services/GovernanceRecord)
+    (:to :property-fee-services/ManagementFee)
+    (:foreign-key :property-fee-services/entityId))
+
+  (action :property-fee-services/register-managed-property
+    (:target :property-fee-services/ManagedProperty)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new property under management, linking it to a property owner and initiating fee billing."))
+
+  (action :property-fee-services/settle-management-fee
+    (:target :property-fee-services/ManagementFee)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a management fee as paid and records the settlement timestamp."))
+
+  (action :property-fee-services/execute-vendor-contract
+    (:target :property-fee-services/VendorContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates or executes a vendor/maintenance contract on behalf of the property owner."))
+
+  (action :property-fee-services/log-maintenance-event
+    (:target :property-fee-services/MaintenanceEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a maintenance or repair event against an active vendor contract."))
+
+  (action :property-fee-services/record-governance-decision
+    (:target :property-fee-services/GovernanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit-ledger entry documenting a governance decision or state transition."))
+
+)
