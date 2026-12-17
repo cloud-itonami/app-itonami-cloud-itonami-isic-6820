@@ -1,6 +1,6 @@
-export { GovernanceRecord } from './objects/GovernanceRecord.js';
-export { MaintenanceEvent } from './objects/MaintenanceEvent.js';
-export { ManagedProperty } from './objects/ManagedProperty.js';
-export { ManagementFee } from './objects/ManagementFee.js';
-export { PropertyOwner } from './objects/PropertyOwner.js';
-export { VendorContract } from './objects/VendorContract.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic6820ConceptNode } from './objects/Isic6820ConceptNode.js';
+export { Isic6820CrosswalkEdge } from './objects/Isic6820CrosswalkEdge.js';
+export { Isic6820Receipt } from './objects/Isic6820Receipt.js';
+export { Isic6820SchemeEntry } from './objects/Isic6820SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
