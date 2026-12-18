@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-6820" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-682-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.propertyfeeservices" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic6820" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic6820" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Real Estate Fee Services Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 6820 property-management fee-services actors covering managed-property intake, fee payment, and vendor/maintenance-contract execution on behalf of property owners." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/property-fee-services-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-6820 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-6820: cloud-itonami-isic-6820" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic6820ToRepositoryAnchor",
+    "fromObject": "Isic6820SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic6820ToCanonicalParent",
+    "fromObject": "Isic6820SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 14 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-6820-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ManagedProperty": "entityId",
-  "ManagementFee": "entityId",
-  "VendorContract": "entityId",
-  "PropertyOwner": "entityId",
-  "MaintenanceEvent": "entityId",
-  "GovernanceRecord": "entityId"
+  "Isic6820SchemeEntry": "schemeEntryId",
+  "Isic6820ConceptNode": "conceptNodeId",
+  "Isic6820CrosswalkEdge": "crosswalkEdgeId",
+  "Isic6820Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-managed-property": {
-    "objectType": "ManagedProperty",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic6820SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "settle-management-fee": {
-    "objectType": "ManagementFee",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic6820ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "execute-vendor-contract": {
-    "objectType": "VendorContract",
-    "primaryKey": "entityId"
-  },
-  "log-maintenance-event": {
-    "objectType": "MaintenanceEvent",
-    "primaryKey": "entityId"
-  },
-  "record-governance-decision": {
-    "objectType": "GovernanceRecord",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic6820CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
