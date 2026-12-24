@@ -86,15 +86,17 @@
       "state": "unverified",
       "statute": "中华人民共和国民法典 第二百七十八条",
       "markers": [
-        "业主共同决定"
+        "业主共同决定",
+        "第二百七十八条"
       ],
       "candidates": [
+        "https://www.court.gov.cn/zixun/xiangqing/233181.html",
         "http://www.npc.gov.cn/npc/c30834/202006/75ba6483b8344591abd07917e1d25cc8.shtml",
         "https://www.gov.cn/xinwen/2020-06/01/content_5516649.htm",
         "https://www.gov.cn/zhengce/2020-06/01/content_5516649.htm",
         "http://www.npc.gov.cn/npc/c2/c30834/202006/t20200602_306457.html"
       ],
-      "todo": "Find a url that returns 民法典 第二百七十八条 rather than a news page (flk.npc.gov.cn is an SPA with a POST api), then add the table with both-direction fixtures."
+      "todo": "The full text is readable since 2026-12-24 on the site of the Supreme People's Court (first candidate; the npc.gov.cn and gov.cn addresses answer 403 or 404). Next: transcribe article 278 into realty.kumiai.facts, with both-direction fixtures: two thirds of area and of owners must take part; items 6 to 8 need three quarters of the participating area and owners, the others more than half."
     },
     {
       "iso3": "AUS-NSW",
